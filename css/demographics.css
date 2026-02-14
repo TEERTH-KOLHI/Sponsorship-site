@@ -1,0 +1,86 @@
+.demo-section {
+    background-color: #0f0f0f;
+    /* Darker background */
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.demo-card {
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.demo-card h3 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Bar Chart Styles */
+.bar-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.bar-group .label {
+    width: 50px;
+    font-weight: bold;
+}
+
+.bar-group .val {
+    width: 40px;
+    text-align: right;
+}
+
+.progress {
+    flex-grow: 1;
+    background: #333;
+    height: 10px;
+    border-radius: 5px;
+    margin: 0 10px;
+    overflow: hidden;
+}
+
+.progress .fill {
+    background: var(--accent-color);
+    height: 100%;
+    border-radius: 5px;
+}
+
+/* Donut Placeholder */
+.gender-donut {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+}
+
+.donut {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 10px solid #333;
+    border-top-color: #3ea6ff;
+    /* Simple visualization */
+    border-right-color: #3ea6ff;
+    border-bottom-color: #3ea6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Country List */
+.country-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}

@@ -9,10 +9,11 @@
 }
 
 .review-card {
-    background: #1a1a1a;
+    background: var(--card-bg);
     padding: 2rem;
     border-radius: 12px;
     position: relative;
+    border: 1px solid var(--card-border);
 }
 
 .quote {
@@ -42,7 +43,7 @@
 .avatar {
     width: 50px;
     height: 50px;
-    background: #444;
+    background: var(--card-border);
     border-radius: 50%;
     margin-right: 15px;
 }
@@ -54,5 +55,5 @@
 
 .reviewer span {
     font-size: 0.8rem;
-    color: #888;
+    color: var(--text-muted);
 }

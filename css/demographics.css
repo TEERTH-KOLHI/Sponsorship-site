@@ -1,5 +1,5 @@
 .demo-section {
-    background-color: #0f0f0f;
+    background-color: var(--background-color);
     /* Darker background */
 }
 
@@ -10,13 +10,14 @@
 }
 
 .demo-card {
-    background: #1a1a1a;
+    background: var(--card-bg);
     padding: 2rem;
     border-radius: 15px;
+    border: 1px solid var(--card-border);
 }
 
 .demo-card h3 {
-    border-bottom: 2px solid #333;
+    border-bottom: 2px solid var(--card-border);
     padding-bottom: 10px;
     margin-bottom: 20px;
 }
@@ -40,7 +41,7 @@
 
 .progress {
     flex-grow: 1;
-    background: #333;
+    background: var(--card-border);
     height: 10px;
     border-radius: 5px;
     margin: 0 10px;
@@ -65,7 +66,7 @@
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 10px solid #333;
+    border: 10px solid var(--card-border);
     border-top-color: #3ea6ff;
     /* Simple visualization */
     border-right-color: #3ea6ff;
@@ -82,5 +83,5 @@
     display: flex;
     justify-content: space-between;
     padding: 10px 0;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--card-border);
 }

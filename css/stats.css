@@ -1,46 +1,220 @@
 .stats-section {
-    background-color: var(--secondary-color);
-    padding: 5rem 2rem;
+    background-color: var(--background-color);
+    padding: 3rem 2rem 5rem 2rem;
 }
 
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-}
-
-.stat-card {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 3rem 2rem;
-    border-radius: 20px;
-    text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: transform 0.3s;
-}
-
-.stat-card:hover {
-    transform: translateY(-10px);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: var(--primary-color);
-}
-
-.stat-number {
-    font-size: 3.5rem;
+.stats-title {
+    font-size: 1.6rem;
     font-weight: 800;
-    color: var(--primary-color);
-    margin: 10px 0;
-    font-family: var(--font-heading);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    letter-spacing: 0px;
+    text-transform: uppercase;
+}
+.stats-title .text-accent {
+    color: #6da2c3; /* Soft blue */
+}
+
+/* Layout */
+.stats-grid-custom {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr; /* Left slightly wider, or equal */
+    gap: 15px;
+    max-width: 950px;
+    margin: 1.5rem auto 0;
+    align-items: stretch;
+}
+
+.stat-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Card Styles */
+.stat-card-custom {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 
+        0px 5px 25px rgba(0, 0, 0, 0.08),
+        0px 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    padding: 1.8rem 2rem;
+    display: flex;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.stat-card-custom:hover {
+    transform: translateY(-2px);
+}
+
+.large-card {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 2.5rem 2.5rem;
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+/* Typography */
+.stat-number {
+    color: var(--primary-color); /* Exact deep red in variables */
+    font-weight: 900;
+    line-height: 1;
+    font-family: var(--font-body); /* Looks like a standard sans-serif in the image */
+    letter-spacing: -1px;
 }
 
 .stat-label {
-    font-size: 1.2rem;
+    color: var(--accent-color); /* Exact slate blue */
+    font-weight: 800;
+    line-height: 1.1;
+    font-family: var(--font-body);
     text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #aaa;
+    margin-top: 10px;
 }
 
-.icon {
+/* Specific Cards Typography Adjustments */
+.large-card .stat-number {
+    font-size: 4.5rem;
+}
+.large-card .stat-label {
     font-size: 2rem;
-    margin-bottom: 1rem;
+    margin-top: 25px;
+}
+
+.top-right-card {
+    padding: 1.8rem 2rem;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.top-right-card .stat-number {
+    font-size: 3rem;
+}
+.top-right-card .stat-label {
+    font-size: 1.4rem;
+    margin-top: 4px;
+}
+
+.bottom-right-card {
+    padding: 1.2rem 1.5rem;
+    align-items: center;
+    justify-content: flex-start;
+    width: 65%; /* Force to be smaller like the image */
+    height: 100%;
+}
+
+.bottom-right-card .stat-number {
+    font-size: 2rem;
+}
+.bottom-right-card .stat-label {
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* Icons */
+.stat-icon-img {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.rocket-icon {
+    font-size: 100px;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.1));
+    opacity: 0.1;
+}
+
+.eye-icon {
+    font-size: 70px; /* Right edge */
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-color);
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+    opacity: 0.1;
+}
+
+.flame-icon {
+    font-size: 60px; /* Top right corner of the small card */
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff9800; /* Distinct color for engagement */
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+    opacity: 0.1;
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+    .stats-grid-custom {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+    .bottom-right-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .large-card .stat-number {
+        font-size: 3.5rem;
+    }
+    .large-card .stat-label {
+        font-size: 1.5rem;
+    }
+    .top-right-card .stat-number {
+        font-size: 2.5rem;
+    }
+    .bottom-right-card .stat-number {
+        font-size: 1.8rem;
+    }
+    .rocket-icon {
+        font-size: 70px;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .eye-icon {
+        font-size: 50px;
+        right: 10px;
+    }
+    .flame-icon {
+        font-size: 40px;
+        right: 10px;
+    }
+    .stat-card-custom {
+        padding: 1.5rem 1.5rem;
+    }
+}
+
+/* Dark/Light Icon Toggles */
+.dark-icon {
+    display: none;
+}
+
+body.dark-mode .light-icon {
+    display: none;
+}
+
+body.dark-mode .dark-icon {
+    display: block;
+}
+
+/* FontAwesome specific icon styles */
+body.dark-mode .stat-icon-img {
+    opacity: 0.2; /* slightly more visible in dark mode */
 }

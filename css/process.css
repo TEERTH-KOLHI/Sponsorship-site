@@ -1,5 +1,5 @@
 .process-section {
-    background: #0a0a0a;
+    background: var(--background-color);
     padding: 5rem 2rem;
 }
 
@@ -20,7 +20,7 @@
     left: 0;
     width: 100%;
     height: 4px;
-    background: #333;
+    background: var(--card-border);
     z-index: 1;
 }
 
@@ -38,8 +38,8 @@
     width: 50px;
     height: 50px;
     background: var(--secondary-color);
-    border: 4px solid #333;
-    color: white;
+    border: 4px solid var(--card-border);
+    color: var(--text-color);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -52,8 +52,9 @@
 
 .step:hover .step-number {
     background: var(--primary-color);
-    border-color: white;
+    border-color: var(--text-color);
     transform: scale(1.1);
+    color: white;
 }
 
 .step-content h3 {
@@ -63,7 +64,7 @@
 
 .step-content p {
     font-size: 0.9rem;
-    color: #aaa;
+    color: var(--text-muted);
     padding: 0 1rem;
 }
 

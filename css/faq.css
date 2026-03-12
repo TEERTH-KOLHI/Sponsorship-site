@@ -4,11 +4,11 @@
 }
 
 .faq-item {
-    background: #1e1e1e;
+    background: var(--card-bg);
     margin-bottom: 1rem;
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid #333;
+    border: 1px solid var(--card-border);
 }
 
 .faq-item summary {
@@ -39,7 +39,7 @@
 
 .faq-item .answer {
     padding: 0 1.5rem 1.5rem 1.5rem;
-    color: #ccc;
-    border-top: 1px solid #333;
+    color: var(--text-muted);
+    border-top: 1px solid var(--card-border);
     line-height: 1.6;
 }

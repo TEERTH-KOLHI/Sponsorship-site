@@ -1,12 +1,51 @@
 :root {
-    --primary-color: #ff0000; /* YouTube Red */
-    --secondary-color: #282828; /* YouTube Dark Grey */
-    --background-color: #0f0f0f; /* Deep Black */
-    --text-color: #ffffff;
-    --accent-color: #3ea6ff; /* YouTube Blue */
-    --gradient-bg: linear-gradient(145deg, #1f1f1f, #0f0f0f);
+    --primary-color: #ff0000;
+    --secondary-color: #f1f1f1;
+    --background-color: #ffffff;
+    --text-color: #0f0f0f;
+    --text-muted: #555555;
+    --accent-color: #3ea6ff;
+    --gradient-bg: linear-gradient(145deg, #ffffff, #f0f0f0);
+    --card-bg: #ffffff;
+    --card-border: #dddddd;
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
+}
+
+body.dark-mode {
+    --primary-color: #ff0000;
+    --secondary-color: #282828;
+    --background-color: #0f0f0f;
+    --text-color: #ffffff;
+    --text-muted: #aaaaaa;
+    --accent-color: #3ea6ff;
+    --gradient-bg: linear-gradient(145deg, #1f1f1f, #0f0f0f);
+    --card-bg: #1e1e1e;
+    --card-border: #333333;
+}
+
+/* Light Mode Defaults (formerly overrides) */
+.hero-content h1 {
+    background: linear-gradient(to right, #000, #555);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    color: #444;
+}
+
+/* Dark Mode Overrides for Hero */
+body.dark-mode .hero-content h1 {
+    background: none;
+    background-clip: unset;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: var(--text-color);
+}
+
+body.dark-mode .hero-content p {
+    color: var(--text-muted);
 }
 
 * {
@@ -23,7 +62,12 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-heading);
     font-weight: 700;
     margin-bottom: 1rem;
@@ -69,20 +113,31 @@ section {
 
 .btn-secondary {
     background-color: transparent;
-    border: 2px solid white;
-    color: white;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
 }
 
 .btn-secondary:hover {
-    background-color: white;
-    color: black;
+    background-color: var(--text-color);
+    color: var(--background-color);
 }
 
 /* Utilities */
-.text-center { text-align: center; }
-.mb-1 { margin-bottom: 1rem; }
-.mb-2 { margin-bottom: 2rem; }
-.text-accent { color: var(--accent-color); }
+.text-center {
+    text-align: center;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.text-accent {
+    color: var(--accent-color);
+}
 
 /* Animation Classes */
 .fade-in {
